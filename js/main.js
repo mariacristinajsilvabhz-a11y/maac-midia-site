@@ -392,6 +392,54 @@ if (beltView && beltTrack && !reduceMotion) {
   beltView.addEventListener("focusout", () => { hover = false; });
 }
 
+/* =========================================================
+   SERVIÇOS: a frase em foco acende e a vitrine ao lado troca
+   (só no computador; no celular cada frase tem a sua imagem)
+   ========================================================= */
+const svcRows = $$(".svc__row");
+const svcStage = $("#svc-stage");
+if (svcRows.length && svcStage) {
+  const frames = $$(".svc-stage__frame img", svcStage);
+  const nEl = $("#svc-n"), capEl = $("#svc-cap");
+  let active = -1, holdUntil = 0;
+  const setActive = (i) => {
+    if (i === active) return;
+    active = i;
+    svcRows.forEach((r, k) => r.classList.toggle("is-active", k === i));
+    frames.forEach((f, k) => f.classList.toggle("is-on", k === i));
+    nEl.textContent = String(i + 1).padStart(2, "0");
+    capEl.textContent = $(".svc__name", svcRows[i]).textContent;
+  };
+  setActive(0);
+  const desk = matchMedia("(min-width: 901px)");
+  const onScroll = () => {
+    if (!desk.matches || performance.now() < holdUntil) return;
+    const line = innerHeight * 0.45;
+    let pick = 0;
+    svcRows.forEach((r, k) => { if (r.getBoundingClientRect().top < line) pick = k; });
+    setActive(pick);
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  svcRows.forEach((r, k) => {
+    r.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && desk.matches) { holdUntil = performance.now() + 900; setActive(k); } });
+    r.addEventListener("focusin", () => setActive(k));
+    r.addEventListener("click", (e) => { if (!e.target.closest("a")) setActive(k); });
+  });
+  // tocar na vitrine abre as peças do serviço em foco
+  $(".svc-stage__frame", svcStage).addEventListener("click", () => $(".svc__art", svcRows[active])?.click());
+  $(".svc-stage__frame", svcStage).style.cursor = "zoom-in";
+}
+
+/* "Designer, agência, programador" riscados quando a seção aparece */
+const swap = $(".why__swap");
+if (swap) {
+  if (reduceMotion || !("IntersectionObserver" in window)) swap.classList.add("is-in");
+  else {
+    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { swap.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.6 });
+    o.observe(swap);
+  }
+}
+
 /* ---------- Galerias ---------- */
 const img = (n) => `/assets/img/${n}.webp`;
 const seq = (p, n) => Array.from({ length: n }, (_, i) => img(`${p}-${String(i + 1).padStart(2, "0")}`));
