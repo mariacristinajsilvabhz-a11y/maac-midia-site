@@ -440,6 +440,17 @@ if (swap) {
   }
 }
 
+/* Portfólio: filtros por tipo de trabalho */
+const chipsF = $$(".chip-f");
+if (chipsF.length) {
+  const items = $$("#portfolio [data-tags]");
+  chipsF.forEach((c) => c.addEventListener("click", () => {
+    const f = c.dataset.f;
+    chipsF.forEach((x) => { const on = x === c; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", on); });
+    items.forEach((it) => it.classList.toggle("is-out", f !== "*" && !it.dataset.tags.split(" ").includes(f)));
+  }));
+}
+
 /* ---------- Galerias ---------- */
 const img = (n) => `/assets/img/${n}.webp`;
 const seq = (p, n) => Array.from({ length: n }, (_, i) => img(`${p}-${String(i + 1).padStart(2, "0")}`));

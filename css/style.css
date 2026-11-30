@@ -276,6 +276,73 @@ body::after {
 .work__cat { margin-top: 8px; font-weight: 800; font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--red); }
 .work__title { font: 400 1.4rem/1.05 var(--f-title); text-transform: uppercase; }
 
+/* ---------- Portfólio ---------- */
+.port { background: var(--paper); }
+.port__filters { display: flex; flex-wrap: wrap; gap: 10px; margin: -24px 0 56px; }
+.chip-f {
+  padding: 10px 18px; border-radius: 999px; border: 1.5px solid #d6d1c8; background: #fff;
+  font-weight: 700; font-size: .9rem; transition: background .2s, color .2s, border-color .2s;
+}
+.chip-f:hover { border-color: var(--ink); }
+.chip-f.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.proj { transition: opacity .35s, transform .35s var(--ease); }
+.proj.is-out, .work.is-out { display: none; }
+.proj--feat {
+  position: relative; display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center;
+  padding: 40px; margin-bottom: 40px; border-radius: 28px; background: #fff;
+  box-shadow: 0 40px 70px -50px rgba(17, 17, 17, .45);
+}
+.proj--flip .proj__shot { order: 2; }
+.proj__shot {
+  position: relative; display: block; border-radius: 14px; overflow: hidden; background: #e9e9ec;
+  box-shadow: 0 30px 50px -30px rgba(0, 0, 0, .55); transform: rotate(-1deg); transition: transform .5s var(--ease);
+}
+.proj--flip .proj__shot { transform: rotate(1deg); }
+.proj__shot:hover { transform: rotate(0) translateY(-6px); }
+.proj__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #ececef; }
+.proj__bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.proj__bar i:nth-child(2) { background: #febc2e; }
+.proj__bar i:nth-child(3) { background: #28c840; }
+.proj__bar em { margin-left: 12px; padding: 4px 12px; border-radius: 6px; background: #fff; font-size: .75rem; color: var(--muted); }
+.proj__shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.proj__n { font: 400 1.1rem/1 var(--f-title); color: var(--red); letter-spacing: .1em; }
+.proj__client { margin-top: 10px; font: 400 clamp(2.2rem, 3.6vw, 3.2rem)/1 var(--f-title); text-transform: uppercase; }
+.proj__what { margin-top: 10px; font-weight: 700; color: var(--muted); font-size: .92rem; }
+.proj__text { margin-top: 18px; color: var(--ink-2); }
+.proj__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.proj__tags li { padding: 6px 12px; border-radius: 999px; background: var(--paper); font-size: .8rem; font-weight: 700; }
+.proj__actions { display: flex; align-items: center; gap: 22px; margin-top: 26px; }
+.proj__live { font-weight: 700; color: var(--red); text-decoration: none; }
+.proj__live:hover { text-decoration: underline; }
+.proj__sticker {
+  position: absolute; left: calc(1.35 / 2.35 * 100% - 90px); bottom: -26px; width: 120px; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 20px 30px -14px rgba(0, 0, 0, .55); transform: rotate(7deg); transition: transform .4s var(--ease);
+}
+.proj__sticker:hover { transform: rotate(0) scale(1.06); }
+
+.port__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; align-items: start; margin-top: 80px; }
+.work--cta { text-decoration: none; }
+.work__img--cta {
+  display: grid !important; place-items: center; aspect-ratio: 4 / 5; background: var(--red); color: #fff;
+  font: 400 2.2rem/1 var(--f-title); text-transform: uppercase; text-align: center;
+}
+.work__img--cta em { color: var(--ink); }
+.work--cta:hover .work__img--cta { background: var(--red-deep); }
+.work__img--cta::after { display: none; }
+
+@media (max-width: 1080px) {
+  .port__grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .proj--feat { grid-template-columns: 1fr; gap: 28px; padding: 18px 18px 28px; }
+  .proj--flip .proj__shot { order: 0; }
+  .proj__sticker { left: auto; right: 18px; bottom: auto; top: 30%; width: 84px; }
+  .port__grid { grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 48px; }
+  .port__grid .work:nth-child(even) { margin-top: 40px; }
+  .port__filters { margin: -16px 0 36px; }
+}
+
 /* ---------- 6. Conversa ---------- */
 .chat { background: #fff; }
 .chat__grid { display: grid; grid-template-columns: 1fr 440px; gap: 72px; align-items: start; }
