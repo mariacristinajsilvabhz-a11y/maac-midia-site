@@ -103,7 +103,7 @@ function addRibbon(d, sw) {
 function buildFlow() {
   if (!flow) return;
   const W = document.documentElement.clientWidth;
-  const H = document.documentElement.scrollHeight;
+  const H = document.body.offsetHeight;
   flow.setAttribute("viewBox", `0 0 ${W} ${H}`);
   flow.setAttribute("width", W);
   flow.setAttribute("height", H);
@@ -278,7 +278,7 @@ if (flow) {
   if ("ResizeObserver" in window) {
     let lastH = 0;
     new ResizeObserver(() => {
-      const h = document.documentElement.scrollHeight;
+      const h = document.body.offsetHeight;
       if (Math.abs(h - lastH) > 60) { lastH = h; rebuild(); }
     }).observe(document.body);
   }
@@ -392,44 +392,6 @@ if (beltView && beltTrack && !reduceMotion) {
   beltView.addEventListener("focusout", () => { hover = false; });
 }
 
-/* =========================================================
-   SERVIÇOS: a frase em foco acende e a vitrine ao lado troca
-   (só no computador; no celular cada frase tem a sua imagem)
-   ========================================================= */
-const svcRows = $$(".svc__row");
-const svcStage = $("#svc-stage");
-if (svcRows.length && svcStage) {
-  const frames = $$(".svc-stage__frame img", svcStage);
-  const nEl = $("#svc-n"), capEl = $("#svc-cap");
-  let active = -1, holdUntil = 0;
-  const setActive = (i) => {
-    if (i === active) return;
-    active = i;
-    svcRows.forEach((r, k) => r.classList.toggle("is-active", k === i));
-    frames.forEach((f, k) => f.classList.toggle("is-on", k === i));
-    nEl.textContent = String(i + 1).padStart(2, "0");
-    capEl.textContent = $(".svc__name", svcRows[i]).textContent;
-  };
-  setActive(0);
-  const desk = matchMedia("(min-width: 901px)");
-  const onScroll = () => {
-    if (!desk.matches || performance.now() < holdUntil) return;
-    const line = innerHeight * 0.45;
-    let pick = 0;
-    svcRows.forEach((r, k) => { if (r.getBoundingClientRect().top < line) pick = k; });
-    setActive(pick);
-  };
-  addEventListener("scroll", onScroll, { passive: true });
-  svcRows.forEach((r, k) => {
-    r.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && desk.matches) { holdUntil = performance.now() + 900; setActive(k); } });
-    r.addEventListener("focusin", () => setActive(k));
-    r.addEventListener("click", (e) => { if (!e.target.closest("a")) setActive(k); });
-  });
-  // tocar na vitrine abre as peças do serviço em foco
-  $(".svc-stage__frame", svcStage).addEventListener("click", () => $(".svc__art", svcRows[active])?.click());
-  $(".svc-stage__frame", svcStage).style.cursor = "zoom-in";
-}
-
 /* "Designer, agência, programador" riscados quando a seção aparece */
 const swap = $(".why__swap");
 if (swap) {
@@ -444,10 +406,13 @@ if (swap) {
 const chipsF = $$("#portfolio .chip-f");
 if (chipsF.length) {
   const items = $$("#portfolio [data-tags]");
+  const count = $(".port-count");
+  count.textContent = items.length + " trabalhos";
   chipsF.forEach((c) => c.addEventListener("click", () => {
     const f = c.dataset.f;
     chipsF.forEach((x) => { const on = x === c; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", on); });
-    items.forEach((it) => it.classList.toggle("is-out", f !== "*" && !it.dataset.tags.split(" ").includes(f)));
+    items.forEach((it) => { it.hidden = f !== "*" && !it.dataset.tags.split(" ").includes(f); });
+    count.textContent = items.filter(it => !it.hidden).length + " trabalhos";
   }));
 }
 
@@ -473,6 +438,7 @@ if (vitTabs.length) {
 const img = (n) => `/assets/img/${n}.webp`;
 const seq = (p, n) => Array.from({ length: n }, (_, i) => img(`${p}-${String(i + 1).padStart(2, "0")}`));
 const GALERIAS = {
+  registrar: { titulo: "Registrar · campanha de consórcios", fotos: seq("registrar", 15) },
   megui: { titulo: "Megui · As histórias da MAAC", fotos: seq("megui", 9) },
   mgsite: { titulo: "Megui · páginas do site", fotos: seq("mg-site", 6) },
   mgig: { titulo: "Megui · posts no Instagram", fotos: seq("mg-ig", 6) },

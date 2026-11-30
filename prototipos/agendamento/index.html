@@ -3,13 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Protótipo · Agendamento online — MAAC Mídia</title>
+  <title>Protótipo · Agendamento online · MAAC Mídia</title>
   <meta name="description" content="Protótipo de agendamento online feito pela MAAC Mídia: serviço, profissional, dia e horário, com confirmação pelo WhatsApp.">
   <link rel="canonical" href="https://www.maacmidia.com.br/prototipos/agendamento/">
   <meta property="og:image" content="https://www.maacmidia.com.br/assets/img/proto-agenda.webp">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat&family=Fraunces:ital,opsz,wght@1,9..144,500:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/prototipos/proto.css">
   <style>
     .phone__screen { --c: #2F6B5F; --c-soft: #E4F0EC; --sand: #F7F4EF; }
@@ -114,6 +113,7 @@
   </div></div>
 </main>
 
+<script src="/js/demo-text.js"></script>
 <script>
 const SERV = [
   { n: "Corte feminino", d: "Lavagem, corte e finalização", min: 60, p: 90 },
@@ -155,14 +155,14 @@ function render() {
   } else if (st.step === 3) {
     const s = SERV[st.s];
     b.innerHTML = `<h2>Quase lá!</h2>
-      <label class="field">Seu nome<input id="f-nome" value="${st.nome}" placeholder="Nome e sobrenome" autocomplete="off"></label>
-      <label class="field">WhatsApp<input id="f-tel" value="${st.tel}" inputmode="tel" placeholder="(31) 9 0000-0000" autocomplete="off"></label>
+      <label class="field">Seu nome<input id="f-nome" value="${demoText(st.nome)}" placeholder="Nome e sobrenome" autocomplete="off"></label>
+      <label class="field">WhatsApp<input id="f-tel" value="${demoText(st.tel)}" inputmode="tel" placeholder="(31) 9 0000-0000" autocomplete="off"></label>
       <div class="sum"><div><span>Serviço</span><b>${s.n}</b></div><div><span>Com</span><b>${PROS[st.p].n}</b></div><div><span>Quando</span><b>${fmtDia(dias[st.d])}, ${st.h}</b></div><div><span>Duração</span><b>${s.min} min</b></div><div><span>Valor</span><b>${brl(s.p)}</b></div></div>`;
   } else {
     const s = SERV[st.s], nome = (st.nome || "Cliente").split(" ")[0];
     b.innerHTML = `<div class="ok"><div class="ok__icon"><svg viewBox="0 0 24 24" width="44"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h2>Tudo certo, ${nome}!</h2><p>${s.n} com ${PROS[st.p].n}<br><b>${fmtDia(dias[st.d])}, às ${st.h}</b></p></div>
-      <div class="remind"><small>Um dia antes, chega isto no WhatsApp:</small><div class="wa-msg">Oi, ${nome}! Passando para lembrar do seu horário no <b>Studio Lume</b> amanhã às ${st.h} (${s.n} com ${PROS[st.p].n}). Responda <b>1</b> para confirmar ou <b>2</b> para remarcar.</div></div>
+      <h2>Tudo certo, ${demoText(nome)}!</h2><p>${s.n} com ${PROS[st.p].n}<br><b>${fmtDia(dias[st.d])}, às ${st.h}</b></p></div>
+      <div class="remind"><small>Um dia antes, chega isto no WhatsApp:</small><div class="wa-msg">Oi, ${demoText(nome)}! Passando para lembrar do seu horário no <b>Studio Lume</b> amanhã às ${st.h} (${s.n} com ${PROS[st.p].n}). Responda <b>1</b> para confirmar ou <b>2</b> para remarcar.</div></div>
       <p class="note-demo" style="margin-top:14px;font-size:.85rem;color:var(--ink-2);background:#fff;border-radius:12px;padding:12px">É só uma demonstração: nenhum horário foi reservado e nenhuma mensagem foi enviada.</p>`;
   }
   const ok = [st.s !== null, st.p !== null, st.h !== null, st.nome.trim().length > 1 && st.tel.replace(/\D/g, "").length >= 10, true][st.step];

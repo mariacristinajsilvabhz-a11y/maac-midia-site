@@ -3,13 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Protótipo · Sistema de gestão de pedidos — MAAC Mídia</title>
+  <title>Protótipo · Sistema de gestão de pedidos · MAAC Mídia</title>
   <meta name="description" content="Protótipo de sistema de gestão feito pela MAAC Mídia: painel do dia, pedidos com status, clientes e estoque num lugar só.">
   <link rel="canonical" href="https://www.maacmidia.com.br/prototipos/sistema/">
   <meta property="og:image" content="https://www.maacmidia.com.br/assets/img/proto-sistema.webp">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/prototipos/proto.css">
   <style>
     .intro { max-width: 1280px; margin: 0 auto; padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 40px) 26px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px 60px; align-items: end; }
@@ -171,6 +170,7 @@
   </div>
 </div></div>
 
+<script src="/js/demo-text.js"></script>
 <script>
 const STATUS = ["Novo", "Em produção", "Pronto", "Entregue"];
 const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -193,7 +193,7 @@ function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add
 
 function linhas(list, compact) {
   return `<table class="tbl"><thead><tr><th>Pedido</th><th>Cliente</th><th class="hide-m">Produto</th>${compact ? "" : '<th class="hide-m">Qtd.</th>'}<th class="hide-m">Valor</th><th>Entrega</th><th>Status</th></tr></thead><tbody>
-  ${list.map(o => `<tr class="${o.isNew ? "new" : ""}"><td>#${o.id}</td><td class="who"><b>${o.c}</b></td><td class="hide-m">${o.p}</td>${compact ? "" : `<td class="hide-m">${o.q}</td>`}<td class="hide-m">${brl(o.v)}</td><td>${o.d}</td><td><button class="pill" data-s="${o.s}" data-id="${o.id}" title="Clique para avançar">${STATUS[o.s]}</button></td></tr>`).join("") || `<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:28px">Nenhum pedido aqui.</td></tr>`}
+  ${list.map(o => `<tr class="${o.isNew ? "new" : ""}"><td>#${o.id}</td><td class="who"><b>${demoText(o.c)}</b></td><td class="hide-m">${demoText(o.p)}</td>${compact ? "" : `<td class="hide-m">${o.q}</td>`}<td class="hide-m">${brl(o.v)}</td><td>${o.d}</td><td><button class="pill" data-s="${o.s}" data-id="${o.id}" title="Clique para avançar">${STATUS[o.s]}</button></td></tr>`).join("") || `<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:28px">Nenhum pedido aqui.</td></tr>`}
   </tbody></table>`;
 }
 function topbar(t, sub, extra = "") {
@@ -239,7 +239,7 @@ function render() {
     const cl = Object.entries(map).sort((a, b) => b[1].v - a[1].v);
     m.innerHTML = topbar("Clientes", `${cl.length} clientes ativos`) +
       `<div class="card"><table class="tbl"><thead><tr><th>Cliente</th><th>Pedidos</th><th>Total comprado</th><th class="hide-m">Contato</th></tr></thead><tbody>
-      ${cl.map(([c, x]) => `<tr><td class="who"><b>${c}</b></td><td>${x.n}</td><td>${brl(x.v)}</td><td class="hide-m"><button class="pill" data-s="3" data-wa="${c}">WhatsApp</button></td></tr>`).join("")}</tbody></table></div>`;
+      ${cl.map(([c, x]) => `<tr><td class="who"><b>${demoText(c)}</b></td><td>${x.n}</td><td>${brl(x.v)}</td><td class="hide-m"><button class="pill" data-s="3" data-wa="${demoText(c)}">WhatsApp</button></td></tr>`).join("")}</tbody></table></div>`;
   } else {
     m.innerHTML = topbar("Estoque", "Atualizado automaticamente a cada pedido") +
       `<div class="stock">${ESTQ.map(([n, q, max, u]) => { const r = q / max; return `<div class="card"><b>${n}</b><div class="bar"><i class="${r < .3 ? "low" : ""}" style="width:${Math.min(100, r * 100)}%"></i></div><small style="color:${r < .3 ? "#E3060F" : "var(--muted)"}">${q} de ${max} ${u}${r < .3 ? " · repor" : ""}</small></div>`; }).join("")}</div>`;

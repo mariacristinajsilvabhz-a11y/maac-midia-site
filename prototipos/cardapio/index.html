@@ -3,13 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Protótipo · Cardápio digital com pedido no WhatsApp — MAAC Mídia</title>
+  <title>Protótipo · Cardápio digital com pedido no WhatsApp · MAAC Mídia</title>
   <meta name="description" content="Protótipo de cardápio digital feito pela MAAC Mídia: categorias, busca, sacola e pedido pronto no WhatsApp da loja.">
   <link rel="canonical" href="https://www.maacmidia.com.br/prototipos/cardapio/">
   <meta property="og:image" content="https://www.maacmidia.com.br/assets/img/proto-cardapio.webp">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bowlby+One&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/prototipos/proto.css">
   <style>
     .phone__screen { --c: #E8590C; --c-deep: #B8430A; --cream: #FFF7EE; }
@@ -130,6 +129,7 @@
   </div></div>
 </main>
 
+<script src="/js/demo-text.js"></script>
 <script>
 const ICON = {
   burger: '<svg viewBox="0 0 64 64"><path d="M10 28c0-10 10-17 22-17s22 7 22 17z" fill="#F4A340"/><circle cx="24" cy="19" r="1.6" fill="#FFF1D6"/><circle cx="33" cy="16" r="1.6" fill="#FFF1D6"/><circle cx="41" cy="21" r="1.6" fill="#FFF1D6"/><path d="M8 32h48l-4 5H12z" fill="#5FB548"/><rect x="9" y="36" width="46" height="7" rx="3.5" fill="#6B3A1E"/><path d="M8 43h48v3H8z" fill="#FFC93C"/><path d="M11 47h42a2 2 0 0 1 2 2c0 4-4 6-8 6H17c-4 0-8-2-8-6a2 2 0 0 1 2-2z" fill="#E8913A"/></svg>',
@@ -224,12 +224,12 @@ function renderBag() {
   if (!t.n) { closeSheet(); return; }
   box.innerHTML = `<div class="sheet__grab"></div><h2>Sua sacola</h2>
     ${[...bag].map(([id, q]) => { const it = ALL.find(x => x.id === id); return `<div class="line"><span><b>${it.n}</b><br><small>${brl(it.p)} cada</small></span><span class="qty"><button data-dec="${id}" aria-label="Menos">−</button><span>${q}</span><button data-inc="${id}" aria-label="Mais">+</button></span></div>`; }).join("")}
-    <label class="field">Seu nome<input id="f-nome" value="${form.nome}" placeholder="Como te chamamos?"></label>
-    ${mode === "entrega" ? `<label class="field">Endereço<input id="f-end" value="${form.end}" placeholder="Rua, número e bairro"></label>` : ""}
+    <label class="field">Seu nome<input id="f-nome" value="${demoText(form.nome)}" placeholder="Como te chamamos?"></label>
+    ${mode === "entrega" ? `<label class="field">Endereço<input id="f-end" value="${demoText(form.end)}" placeholder="Rua, número e bairro"></label>` : ""}
     <label class="field">Pagamento<select id="f-pag">${["Pix", "Cartão na entrega", "Dinheiro"].map(o => `<option ${o === form.pag ? "selected" : ""}>${o}</option>`).join("")}</select></label>
-    <label class="field">Observações<textarea id="f-obs" placeholder="Ex.: sem cebola, troco para 100">${form.obs}</textarea></label>
+    <label class="field">Observações<textarea id="f-obs" placeholder="Ex.: sem cebola, troco para 100">${demoText(form.obs)}</textarea></label>
     <div class="tot"><div><span>Subtotal</span><span>${brl(t.sub)}</span></div><div><span>${mode === "entrega" ? "Entrega" : "Retirada na loja"}</span><span>${t.fee ? brl(t.fee) : "Grátis"}</span></div><div class="big"><span>Total</span><span>${brl(t.total)}</span></div></div>
-    <button class="send" id="send">Enviar pedido no WhatsApp</button>`;
+    <button class="send" id="send">Ver pedido para WhatsApp</button>`;
 }
 box.addEventListener("input", e => {
   if (e.target.id === "f-nome") form.nome = e.target.value;
@@ -250,7 +250,7 @@ function showMessage() {
   const linhas = [...bag].map(([id, q]) => { const it = ALL.find(x => x.id === id); return `${q}x ${it.n} — ${brl(q * it.p)}`; }).join("\n");
   const msg = `*Novo pedido · Brasa & Pão*\n\n${linhas}\n\nSubtotal: ${brl(t.sub)}\n${mode === "entrega" ? "Entrega: " + brl(t.fee) : "Retirada na loja"}\n*Total: ${brl(t.total)}*\n\nCliente: ${form.nome || "(sem nome)"}${mode === "entrega" ? "\nEndereço: " + (form.end || "(não informado)") : ""}\nPagamento: ${form.pag}${form.obs ? "\nObs.: " + form.obs : ""}`;
   const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  box.innerHTML = `<div class="sheet__grab"></div><h2>Pedido enviado!</h2>
+  box.innerHTML = `<div class="sheet__grab"></div><h2>Confira o pedido</h2>
     <div class="wa-preview"><div class="wa-head"><i><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#2B1206"/><circle cx="50" cy="50" r="44" fill="none" stroke="#F4A340" stroke-width="1.6" stroke-dasharray="2 4"/><path d="M50 12c7 12 21 18 21 35 0 12-9 20-21 20s-21-8-21-20c0-8 4-13 8-17 1 7 5 11 9 11-4-10-2-20 4-29z" fill="#FF7A1A"/><path d="M50 33c4 7 10 10 10 18 0 6-4.5 10-10 10s-10-4-10-10c0-4 2.5-7 5-9 .8 4 3 6 5 6-2-4-2-10 0-15z" fill="#FFD37A"/><rect x="25" y="72" width="50" height="6.5" rx="3.25" fill="#FFF1DC"/><rect x="31" y="82" width="38" height="5.5" rx="2.75" fill="#FFF1DC" opacity=".55"/></svg></i>Brasa &amp; Pão</div><div class="wa-msg">${esc(msg).replace(/\*(.+?)\*/g, "<b>$1</b>")}</div></div>
     <p class="note-demo">Num cardápio de verdade, esta mensagem abre direto no WhatsApp da loja. Aqui é só demonstração: nada foi enviado.</p>
     <button class="send" id="novo" style="background:var(--ink)">Fazer outro pedido</button>`;
