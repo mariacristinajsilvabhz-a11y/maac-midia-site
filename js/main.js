@@ -456,6 +456,9 @@ const img = (n) => `/assets/img/${n}.webp`;
 const seq = (p, n) => Array.from({ length: n }, (_, i) => img(`${p}-${String(i + 1).padStart(2, "0")}`));
 const GALERIAS = {
   megui: { titulo: "Megui · As histórias da MAAC", fotos: seq("megui", 9) },
+  mgsite: { titulo: "Megui · páginas do site", fotos: seq("mg-site", 6) },
+  mgig: { titulo: "Megui · posts no Instagram", fotos: seq("mg-ig", 6) },
+  tdf: { titulo: "Todas as Formas · carrossel de lançamento", fotos: [...seq("tdf", 7), img("proj-tdf")] },
   vidareal: { titulo: "É vida real ou estratégia?", fotos: seq("vida-real", 7) },
   social: { titulo: "Redes sociais · uma campanha por serviço", fotos: seq("social", 5) },
   sites: { titulo: "A primeira impressão decide", fotos: [...seq("sites", 3), img("servico-sq-01"), img("servico-03")] },
