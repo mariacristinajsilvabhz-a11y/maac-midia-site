@@ -441,13 +441,31 @@ if (swap) {
 }
 
 /* Portfólio: filtros por tipo de trabalho */
-const chipsF = $$(".chip-f");
+const chipsF = $$("#portfolio .chip-f");
 if (chipsF.length) {
   const items = $$("#portfolio [data-tags]");
   chipsF.forEach((c) => c.addEventListener("click", () => {
     const f = c.dataset.f;
     chipsF.forEach((x) => { const on = x === c; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", on); });
     items.forEach((it) => it.classList.toggle("is-out", f !== "*" && !it.dataset.tags.split(" ").includes(f)));
+  }));
+}
+
+/* Vitrine: abas Pacotes / Avulsos e filtro por área */
+const vitTabs = $$(".vit__tabs [role=tab]");
+if (vitTabs.length) {
+  const show = (tab) => vitTabs.forEach((t) => {
+    const on = t === tab;
+    t.classList.toggle("is-on", on); t.setAttribute("aria-selected", on);
+    $("#" + t.getAttribute("aria-controls")).hidden = !on;
+  });
+  vitTabs.forEach((t) => t.addEventListener("click", () => show(t)));
+  show(vitTabs[0]);
+  const vChips = $$(".vit__filters .chip-f"), vCards = $$(".vit__card");
+  vChips.forEach((c) => c.addEventListener("click", () => {
+    const f = c.dataset.vf;
+    vChips.forEach((x) => { const on = x === c; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", on); });
+    vCards.forEach((it) => it.classList.toggle("is-out", f !== "*" && it.dataset.c !== f));
   }));
 }
 

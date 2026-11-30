@@ -29,3 +29,17 @@ Em `js/main.js`, altere `const WHATSAPP = "5531993181939";`. No HTML, procure po
 ## Trocar um card da esteira
 A esteira fica logo depois da abertura, em `index.html` (procure por `ESTEIRA DE PRODUTOS`).
 Cada card é um bloco `class="bcard"`. Para trocar a foto, salve uma imagem 800×600 em `assets/img/` e mude o `src`.
+
+## Serviços e pacotes (vitrine)
+
+Fica no `index.html`, na seção `id="vitrine"`.
+
+- **Pacotes**: cada um é um `<article class="pac">`. Para mostrar preço, coloque logo abaixo do `<p class="pac__sub">`:
+  `<p class="pac-real__price"><small>a partir de</small> R$ 000</p>`
+- **Serviços avulsos**: cada um é um `<article class="vit__card" data-c="...">`. O `data-c` define em qual filtro ele aparece
+  (`social`, `trafego`, `marketing`, `design`, `tech`, `video`). O botão "Pedir orçamento" já abre o WhatsApp com o nome do serviço.
+
+## Protótipos
+
+Ficam em `/prototipos/` (cardapio, agendamento, sistema). Todos usam negócios fictícios e não enviam nada de verdade.
+Os prints dos cards da página inicial são `assets/img/proto-cardapio.webp`, `proto-agenda.webp` e `proto-sistema.webp`.

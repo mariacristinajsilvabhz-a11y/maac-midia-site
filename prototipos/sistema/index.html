@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protótipo · Sistema de gestão de pedidos — MAAC Mídia</title>
+  <meta name="description" content="Protótipo de sistema de gestão feito pela MAAC Mídia: painel do dia, pedidos com status, clientes e estoque num lugar só.">
+  <link rel="canonical" href="https://www.maacmidia.com.br/prototipos/sistema/">
+  <meta property="og:image" content="https://www.maacmidia.com.br/assets/img/proto-sistema.webp">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/prototipos/proto.css">
+  <style>
+    .intro { max-width: 1280px; margin: 0 auto; padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 40px) 26px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px 60px; align-items: end; }
+    .intro .demo__list { grid-template-columns: 1fr 1fr; gap: 10px 22px; margin: 0; }
+    .intro .demo__try { grid-column: 1 / -1; margin: 6px 0 0; }
+    .win { max-width: 1280px; margin: 0 auto 60px; padding: 0 clamp(16px, 4vw, 40px); }
+    .win__frame { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 50px 90px -50px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.06); }
+    .win__bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #EDEAE5; }
+    .win__bar i { width: 11px; height: 11px; border-radius: 50%; background: #d4cfc7; }
+    .win__bar i:first-child { background: #ff5f57; } .win__bar i:nth-child(2) { background: #febc2e; } .win__bar i:nth-child(3) { background: #28c840; }
+    .win__bar em { margin-left: 14px; font-style: normal; font-size: .8rem; color: var(--muted); background: #fff; border-radius: 8px; padding: 4px 12px; }
+    .app { display: grid; grid-template-columns: 220px 1fr; height: 720px; font-size: .92rem; }
+    .side { background: #16161A; color: #c9c9d1; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .side__brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; padding: 4px 8px 18px; }
+    .side__brand i { width: 34px; height: 34px; border-radius: 10px; background: #E3060F; display: grid; place-items: center; font-style: normal; font: 400 1rem var(--f-title); }
+    .side__brand small { display: block; font-weight: 500; color: #8a8a96; font-size: .72rem; }
+    .side button { display: flex; align-items: center; gap: 10px; border: 0; background: none; color: inherit; text-align: left; padding: 10px 10px; border-radius: 10px; font-weight: 600; }
+    .side button svg { width: 18px; height: 18px; flex: none; }
+    .side button.is-on { background: #26262D; color: #fff; }
+    .side button .cnt { margin-left: auto; background: #E3060F; color: #fff; border-radius: 999px; font-size: .7rem; padding: 1px 7px; }
+    .side__user { margin-top: auto; display: flex; gap: 10px; align-items: center; padding: 10px 8px 0; border-top: 1px solid #26262D; font-size: .82rem; }
+    .side__user i { width: 32px; height: 32px; border-radius: 50%; background: #5E4386; color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 700; }
+    .main { background: #F5F4F2; overflow-y: auto; padding: 22px 26px; }
+    .top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .top h2 { margin: 0; font-size: 1.4rem; }
+    .top small { color: var(--muted); }
+    .top__sp { flex: 1; }
+    .search { position: relative; }
+    .search input { border: 1px solid #e2dfda; background: #fff; border-radius: 10px; padding: 9px 12px 9px 34px; width: 230px; outline: none; }
+    .search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; color: var(--muted); }
+    .b { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; background: #E3060F; color: #fff; }
+    .b--ghost { background: #fff; color: var(--ink); border: 1px solid #e2dfda; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .kpi { background: #fff; border-radius: 14px; padding: 16px; border: 1px solid #ebe8e3; }
+    .kpi small { color: var(--muted); font-weight: 600; }
+    .kpi b { display: block; font-size: 1.6rem; margin-top: 4px; letter-spacing: -.01em; }
+    .kpi em { font-style: normal; font-size: .78rem; font-weight: 700; color: #1d9a50; }
+    .kpi em.dn { color: #E3060F; }
+    .row2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-top: 14px; }
+    .card { background: #fff; border-radius: 14px; padding: 16px; border: 1px solid #ebe8e3; }
+    .card h3 { margin: 0 0 12px; font-size: .95rem; display: flex; justify-content: space-between; align-items: center; }
+    .card h3 small { color: var(--muted); font-weight: 500; }
+    .chart { display: flex; align-items: flex-end; gap: 12px; height: 170px; padding-top: 10px; }
+    .chart div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .chart span { width: 100%; max-width: 44px; border-radius: 8px 8px 3px 3px; background: #F1C9CB; transition: height .6s var(--ease); position: relative; }
+    .chart div.today span { background: #E3060F; }
+    .chart span b { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: .72rem; color: var(--ink-2); white-space: nowrap; }
+    .chart small { color: var(--muted); font-size: .75rem; font-weight: 600; }
+    .alert { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f1eee9; }
+    .alert:last-child { border: 0; }
+    .alert i { width: 8px; height: 8px; border-radius: 50%; background: #E3060F; flex: none; }
+    .alert i.y { background: #F0A202; }
+    .alert span { flex: 1; }
+    .alert b { font-size: .82rem; }
+    .tbl { width: 100%; border-collapse: collapse; }
+    .tbl th { text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid #eee; }
+    .tbl td { padding: 11px 10px; border-bottom: 1px solid #f3f1ed; }
+    .tbl tr:last-child td { border: 0; }
+    .tbl tr.new td { animation: hl 1.6s; }
+    @keyframes hl { from { background: #FFF1C9; } }
+    .tbl .who b { display: block; }
+    .tbl .who small { color: var(--muted); }
+    .pill { border: 0; border-radius: 999px; padding: 4px 10px; font-size: .76rem; font-weight: 700; white-space: nowrap; }
+    .pill[data-s="0"] { background: #FDE7E8; color: #B4050C; }
+    .pill[data-s="1"] { background: #FFF2D6; color: #9A6500; }
+    .pill[data-s="2"] { background: #E3EEFF; color: #1F4FB0; }
+    .pill[data-s="3"] { background: #DFF5E7; color: #157A3D; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filters button { border: 1px solid #e2dfda; background: #fff; border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: .82rem; }
+    .filters button.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .hint { font: 600 1.15rem/1 "Caveat", cursive; color: #E3060F; }
+    .modal { position: absolute; inset: 0; background: rgba(0,0,0,.4); display: none; place-items: center; z-index: 20; }
+    .modal.is-on { display: grid; }
+    .modal form { background: #fff; border-radius: 16px; padding: 22px; width: 380px; display: grid; gap: 12px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); }
+    .modal h3 { margin: 0; }
+    .modal label { display: grid; gap: 5px; font-size: .82rem; font-weight: 600; }
+    .modal input, .modal select { border: 1px solid #e2dfda; border-radius: 10px; padding: 10px; font-weight: 400; outline: none; }
+    .modal .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+    .stock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .bar { height: 8px; border-radius: 4px; background: #eee; overflow: hidden; margin: 8px 0 4px; }
+    .bar i { display: block; height: 100%; background: #1d9a50; }
+    .bar i.low { background: #E3060F; }
+    .appwrap { position: relative; }
+    .toast { bottom: 24px; }
+    @media (max-width: 1000px) {
+      .intro { grid-template-columns: 1fr; }
+      .intro .demo__list { grid-template-columns: 1fr; }
+      .app { grid-template-columns: 64px 1fr; }
+      .side__brand div, .side button span, .side__user div, .side button .cnt { display: none; }
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .row2, .stock { grid-template-columns: 1fr; }
+      .search input { width: 150px; }
+    }
+    @media (max-width: 640px) {
+      .win { padding: 0; }
+      .win__frame { border-radius: 0; }
+      .app { grid-template-columns: 1fr; height: auto; min-height: 640px; }
+      .side { flex-direction: row; overflow-x: auto; padding: 8px; }
+      .side__brand, .side__user { display: none; }
+      .main { padding: 16px 12px; overflow: visible; }
+      .top { flex-wrap: wrap; }
+      .search { order: 3; width: 100%; } .search input { width: 100%; }
+      .tbl .hide-m { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="pbar">
+  <a class="pbar__logo" href="/"><img src="/assets/img/logo-maac-white.png" alt="MAAC Mídia" width="900" height="248"></a>
+  <span class="pbar__tag"><b>Protótipo</b><span>Empresa fictícia, feito para você testar</span></span>
+  <span class="pbar__sp"></span>
+  <a class="pbar__back" href="/#prototipos">← Outros protótipos</a>
+  <a class="pbar__cta" href="https://wa.me/5531993181939?text=Ol%C3%A1%2C%20MAAC!%20Vi%20o%20prot%C3%B3tipo%20de%20sistema%20de%20gest%C3%A3o%20e%20quero%20um%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Quero um assim</a>
+</div>
+
+<section class="intro">
+  <div>
+    <p class="demo__kicker">Protótipo · Sistema de gestão</p>
+    <h1 style="margin:14px 0 0;font:400 clamp(2.3rem,5vw,3.8rem)/.95 var(--f-title);text-transform:uppercase">Sai a planilha. <em style="font-style:normal;color:var(--red)">Entra o seu sistema.</em></h1>
+    <p class="demo__lead">Um painel feito sob medida para o jeito que a sua empresa trabalha: pedidos, clientes e estoque no mesmo lugar, no computador e no celular, sem mensalidade de sistema genérico que não serve para você.</p>
+  </div>
+  <ul class="demo__list">
+    <li><span><b>Painel do dia</b>: quanto entrou, o que está atrasado, o que sai hoje.</span></li>
+    <li><span><b>Pedidos por etapa</b>: clique no status e ele anda.</span></li>
+    <li><span><b>Alerta de estoque</b> antes de faltar material.</span></li>
+    <li><span><b>Cada pessoa com o seu acesso</b>: produção, vendas, dono.</span></li>
+    <li><span><b>Integra com WhatsApp</b> para avisar o cliente.</span></li>
+    <li><span><b>Relatórios</b> do mês sem montar planilha.</span></li>
+  </ul>
+  <p class="demo__try">↓ funciona de verdade: clique no status de um pedido, filtre, crie um pedido novo</p>
+</section>
+
+<div class="win"><div class="win__frame">
+  <div class="win__bar"><i></i><i></i><i></i><em>sistema.atelierpontofirme.com.br</em></div>
+  <div class="appwrap">
+  <div class="app">
+    <nav class="side" aria-label="Menu do sistema">
+      <div class="side__brand"><i>PF</i><div>Ponto Firme<small>Confecção · fictícia</small></div></div>
+      <button class="is-on" data-v="painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Painel</span></button>
+      <button data-v="pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l2 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7z"/><path d="M4 7h16M9 11h6"/></svg><span>Pedidos</span><b class="cnt" id="cnt">0</b></button>
+      <button data-v="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg><span>Clientes</span></button>
+      <button data-v="estoque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg><span>Estoque</span></button>
+      <div class="side__user"><i>RS</i><div>Rita<br><small style="color:#8a8a96">Administradora</small></div></div>
+    </nav>
+    <div class="main" id="main"></div>
+  </div>
+  <div class="modal" id="modal"><form id="form">
+    <h3>Novo pedido</h3>
+    <label>Cliente<input name="c" required placeholder="Ex.: Escola Raio de Sol"></label>
+    <label>Produto<select name="p"><option>Camiseta uniforme</option><option>Jaleco bordado</option><option>Camisa polo</option><option>Ecobag</option><option>Moletom</option></select></label>
+    <label>Quantidade<input name="q" type="number" min="1" value="20" required></label>
+    <label>Valor total (R$)<input name="v" type="number" min="1" step="0.01" value="780" required></label>
+    <div class="acts"><button type="button" class="b b--ghost" id="cancel">Cancelar</button><button class="b">Salvar pedido</button></div>
+  </form></div>
+  <div class="toast" id="toast"></div>
+  </div>
+</div></div>
+
+<script>
+const STATUS = ["Novo", "Em produção", "Pronto", "Entregue"];
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+let seq = 1048;
+const ped = [
+  [1047, "Academia Movimento", "Camiseta dry fit", 40, 1360, 0, "hoje"],
+  [1046, "Colégio Horizonte", "Camiseta uniforme", 120, 3840, 1, "02/12"],
+  [1045, "Clínica Sorriso Leve", "Jaleco bordado", 8, 1120, 1, "03/12"],
+  [1044, "Buffet Estrela", "Avental personalizado", 15, 675, 2, "hoje"],
+  [1043, "Corrida Solidária BH", "Camiseta evento", 250, 6250, 1, "05/12"],
+  [1042, "Padaria Trigo Bom", "Camisa polo", 12, 780, 3, "28/11"],
+  [1041, "Studio Lume", "Ecobag", 60, 1140, 3, "27/11"],
+  [1040, "Escola Raio de Sol", "Moletom", 35, 2975, 2, "01/12"]
+].map(([id, c, p, q, v, s, d]) => ({ id, c, p, q, v, s, d }));
+const ESTQ = [["Malha PV branca", 62, 120, "kg"], ["Malha dry fit preta", 18, 80, "kg"], ["Linha de bordado vermelha", 4, 30, "cones"], ["Etiquetas de marca", 900, 1000, "un."], ["Botões polo", 140, 600, "un."], ["Tinta silk branca", 3, 12, "litros"]];
+const SEM = [["seg", 2100], ["ter", 3400], ["qua", 1800], ["qui", 4200], ["sex", 3100], ["sáb", 900], ["hoje", 0]];
+let view = "painel", filtro = -1, busca = "";
+const $ = s => document.querySelector(s);
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("is-on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("is-on"), 1800); }
+
+function linhas(list, compact) {
+  return `<table class="tbl"><thead><tr><th>Pedido</th><th>Cliente</th><th class="hide-m">Produto</th>${compact ? "" : '<th class="hide-m">Qtd.</th>'}<th class="hide-m">Valor</th><th>Entrega</th><th>Status</th></tr></thead><tbody>
+  ${list.map(o => `<tr class="${o.isNew ? "new" : ""}"><td>#${o.id}</td><td class="who"><b>${o.c}</b></td><td class="hide-m">${o.p}</td>${compact ? "" : `<td class="hide-m">${o.q}</td>`}<td class="hide-m">${brl(o.v)}</td><td>${o.d}</td><td><button class="pill" data-s="${o.s}" data-id="${o.id}" title="Clique para avançar">${STATUS[o.s]}</button></td></tr>`).join("") || `<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:28px">Nenhum pedido aqui.</td></tr>`}
+  </tbody></table>`;
+}
+function topbar(t, sub, extra = "") {
+  return `<div class="top"><div><h2>${t}</h2><small>${sub}</small></div><span class="top__sp"></span>${extra}<button class="b" data-novo>+ Novo pedido</button></div>`;
+}
+const searchBox = `<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="busca" placeholder="Buscar cliente ou produto" value="${""}"></label>`;
+
+function render() {
+  const abertos = ped.filter(o => o.s < 3);
+  $("#cnt").textContent = abertos.length;
+  const m = $("#main");
+  if (view === "painel") {
+    const fat = ped.reduce((a, o) => a + o.v, 0);
+    const hojeV = ped.filter(o => o.d === "hoje" && o.isNew).reduce((a, o) => a + o.v, 0);
+    SEM[6][1] = 1500 + hojeV;
+    const max = Math.max(...SEM.map(x => x[1]));
+    const low = ESTQ.filter(e => e[1] / e[2] < .3);
+    m.innerHTML = topbar("Bom dia, Rita", "Resumo da semana · dados fictícios") +
+      `<div class="kpis">
+        <div class="kpi"><small>Faturamento do mês</small><b>${brl(fat + 21480)}</b><em>▲ 18% vs. outubro</em></div>
+        <div class="kpi"><small>Pedidos em aberto</small><b>${abertos.length}</b><em>${abertos.filter(o => o.s === 0).length} esperando produção</em></div>
+        <div class="kpi"><small>Saem hoje</small><b>${ped.filter(o => o.d === "hoje" && o.s < 3).length}</b><em>${ped.filter(o => o.d === "hoje" && o.s === 2).length} já prontos</em></div>
+        <div class="kpi"><small>Estoque baixo</small><b>${low.length} itens</b><em class="dn">repor esta semana</em></div>
+      </div>
+      <div class="row2">
+        <div class="card"><h3>Vendas da semana <small>R$ por dia</small></h3><div class="chart">${SEM.map(([d, v]) => `<div class="${d === "hoje" ? "today" : ""}"><span style="height:${Math.max(6, v / max * 100)}%"><b>${(v / 1000).toFixed(1).replace(".", ",")} mil</b></span><small>${d}</small></div>`).join("")}</div></div>
+        <div class="card"><h3>Atenção <small>${low.length + 1} avisos</small></h3>
+          ${low.map(e => `<div class="alert"><i></i><span>${e[0]}</span><b>${e[1]} ${e[3]}</b></div>`).join("")}
+          <div class="alert"><i class="y"></i><span>Pedido #1046 vence em 2 dias</span><b>120 un.</b></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px"><h3>Últimos pedidos <span class="hint">clique no status →</span></h3>${linhas(ped.slice(0, 5), true)}</div>`;
+  } else if (view === "pedidos") {
+    const list = ped.filter(o => (filtro < 0 || o.s === filtro) && (!busca || (o.c + o.p).toLowerCase().includes(busca)));
+    m.innerHTML = topbar("Pedidos", `${ped.length} pedidos · ${abertos.length} em aberto`, searchBox) +
+      `<div class="filters" style="margin-bottom:12px">${["Todos", ...STATUS].map((s, i) => `<button data-f="${i - 1}" class="${filtro === i - 1 ? "is-on" : ""}">${s} <small>${i ? ped.filter(o => o.s === i - 1).length : ped.length}</small></button>`).join("")}</div>
+      <div class="card">${linhas(list)}</div>`;
+    const inp = $("#busca"); inp.value = busca;
+    inp.oninput = () => { busca = inp.value.toLowerCase(); const pos = inp.selectionStart; render(); const n = $("#busca"); n.focus(); n.setSelectionRange(pos, pos); };
+  } else if (view === "clientes") {
+    const map = {};
+    ped.forEach(o => { (map[o.c] ||= { n: 0, v: 0 }); map[o.c].n++; map[o.c].v += o.v; });
+    const cl = Object.entries(map).sort((a, b) => b[1].v - a[1].v);
+    m.innerHTML = topbar("Clientes", `${cl.length} clientes ativos`) +
+      `<div class="card"><table class="tbl"><thead><tr><th>Cliente</th><th>Pedidos</th><th>Total comprado</th><th class="hide-m">Contato</th></tr></thead><tbody>
+      ${cl.map(([c, x]) => `<tr><td class="who"><b>${c}</b></td><td>${x.n}</td><td>${brl(x.v)}</td><td class="hide-m"><button class="pill" data-s="3" data-wa="${c}">WhatsApp</button></td></tr>`).join("")}</tbody></table></div>`;
+  } else {
+    m.innerHTML = topbar("Estoque", "Atualizado automaticamente a cada pedido") +
+      `<div class="stock">${ESTQ.map(([n, q, max, u]) => { const r = q / max; return `<div class="card"><b>${n}</b><div class="bar"><i class="${r < .3 ? "low" : ""}" style="width:${Math.min(100, r * 100)}%"></i></div><small style="color:${r < .3 ? "#E3060F" : "var(--muted)"}">${q} de ${max} ${u}${r < .3 ? " · repor" : ""}</small></div>`; }).join("")}</div>`;
+  }
+}
+document.querySelector(".side").addEventListener("click", e => {
+  const b = e.target.closest("[data-v]"); if (!b) return;
+  view = b.dataset.v;
+  document.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("is-on", x === b));
+  render(); $("#main").scrollTop = 0;
+});
+$("#main").addEventListener("click", e => {
+  const pill = e.target.closest("[data-id]");
+  if (pill) {
+    const o = ped.find(x => x.id === +pill.dataset.id);
+    o.s = (o.s + 1) % 4; o.isNew = false;
+    toast(`Pedido #${o.id}: ${STATUS[o.s]}${o.s === 2 ? " · cliente avisado no WhatsApp" : ""}`);
+    render(); return;
+  }
+  const wa = e.target.closest("[data-wa]");
+  if (wa) { toast(`Abriria a conversa com ${wa.dataset.wa} (demonstração)`); return; }
+  const f = e.target.closest("[data-f]");
+  if (f) { filtro = +f.dataset.f; render(); return; }
+  if (e.target.closest("[data-novo]")) { $("#modal").classList.add("is-on"); $("#form").c.focus(); }
+});
+$("#cancel").onclick = () => $("#modal").classList.remove("is-on");
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") $("#modal").classList.remove("is-on"); });
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  const f = e.target;
+  ped.forEach(o => o.isNew = false);
+  ped.unshift({ id: seq++, c: f.c.value.trim(), p: f.p.value, q: +f.q.value, v: +f.v.value, s: 0, d: "hoje", isNew: true });
+  f.reset(); $("#modal").classList.remove("is-on");
+  toast("Pedido salvo. Painel e estoque atualizados.");
+  render();
+};
+render();
+</script>
+</body>
+</html>
