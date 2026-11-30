@@ -1,23 +1,27 @@
 # Site MAAC Mídia
 
-Site estático (HTML + CSS + JS puro): não precisa de instalação nem de build.
+Site estático feito com HTML, CSS e JS puros. Não precisa instalar nada nem compilar.
+Cada alteração enviada ao GitHub é publicada sozinha pelo Render.
 
 ## Estrutura
-- `index.html`: todas as seções do site (textos)
-- `css/style.css`: visual (paleta, fontes, layout)
-- `js/main.js`: contatos, galeria dos cases, menu e formulário → WhatsApp
-- `assets/img/`: logo (vermelho, branco e versão para fundo escuro), favicon e artes do portfólio
+- `index.html`: página inicial.
+- `megui/index.html`: capítulo completo do case Megui.
+- `css/style.css`: visual do site (cores, fontes, layout).
+- `js/main.js`: fita que acompanha a rolagem, galerias, conversa de dúvidas e formulário que monta a mensagem do WhatsApp.
+- `assets/img/`: logos, favicon e artes.
+- `render.yaml`: configuração do Render.
 
-## Antes de publicar
-1. Abra `js/main.js` e preencha o bloco `CONTATO` no topo (WhatsApp, Instagram, e-mail e CNPJ).
-2. Em `index.html`, a tag `og:image` usa caminho relativo. Depois de ter o domínio, troque por
-   `https://SEUDOMINIO/assets/img/og-image.jpg` para a prévia aparecer certinha no WhatsApp e nas redes.
+## Ligar o domínio (só uma vez)
+1. No Render, abra o serviço **maac-midia**, vá em **Settings → Custom Domains → Add Custom Domain** e digite o domínio (ex.: `maacmidia.com.br`). Depois adicione também o `www.maacmidia.com.br`.
+2. O Render mostra quais registros criar. No painel onde o domínio foi comprado (Registro.br, Hostinger etc.), crie os dois:
+   - para `www`: registro **CNAME** apontando para o endereço `maac-midia….onrender.com` que o Render mostrar;
+   - para o domínio sem www: o registro **A** (ou ALIAS/ANAME) com o IP que o Render mostrar.
+3. Espere alguns minutos e clique em **Verify**. O cadeado (HTTPS) é ativado automaticamente.
 
-## Como publicar
-Envie a pasta inteira (com o `index.html` na raiz) para a hospedagem: Hostinger, HostGator,
-Netlify, Vercel, Cloudflare Pages… Depois aponte o domínio para ela.
+## Trocar o número do WhatsApp
+Em `js/main.js`, altere `const WHATSAPP = "5531993181939";`. No HTML, procure por `5531993181939` e substitua também.
 
 ## Adicionar um case novo
-1. Salve as artes em `assets/img/` como `nomedocase-01.webp`, `nomedocase-02.webp`, e assim por diante.
-2. Em `js/main.js`, adicione em `GALERIAS`: `nomedocase: { titulo: "…", fotos: seq("nomedocase", N) }`.
-3. Em `index.html`, copie um bloco `<button class="case" data-gallery="…">` e troque o `data-gallery`, a imagem e os textos.
+1. Salve as artes em `assets/img/` com os nomes `nome-01.webp`, `nome-02.webp` e assim por diante.
+2. Em `js/main.js`, acrescente em `GALERIAS` a linha `nome: { titulo: "…", fotos: seq("nome", N) }`.
+3. Em `index.html`, copie um bloco `<button class="work" data-gallery="…">` e troque o nome, a imagem e o texto.
