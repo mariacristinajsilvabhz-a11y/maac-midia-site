@@ -9,7 +9,7 @@
   <meta property="og:image" content="https://www.maacmidia.com.br/assets/img/proto-cardapio.webp">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bowlby+One&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/prototipos/proto.css">
   <style>
     .phone__screen { --c: #E8590C; --c-deep: #B8430A; --cream: #FFF7EE; }
@@ -17,8 +17,10 @@
     .m__hero { position: relative; padding: 26px 20px 22px; color: #fff; background: radial-gradient(120% 90% at 90% 0%, #ff8a3d 0%, var(--c) 40%, #7a2304 100%); overflow: hidden; }
     .m__hero::after { content: ""; position: absolute; right: -40px; top: -30px; width: 190px; height: 190px; border-radius: 50%; border: 22px solid rgba(255,255,255,.12); }
     .m__brand { display: flex; align-items: center; gap: 12px; }
-    .m__logo { width: 54px; height: 54px; border-radius: 16px; background: #fff; color: var(--c); display: grid; place-items: center; font: 400 1.5rem/1 var(--f-title); box-shadow: 0 8px 20px -8px rgba(0,0,0,.4); }
-    .m__name { font: 400 1.7rem/1 var(--f-title); text-transform: uppercase; letter-spacing: .02em; }
+    .m__logo { width: 62px; height: 62px; flex: none; border-radius: 50%; box-shadow: 0 10px 22px -8px rgba(0,0,0,.55), 0 0 0 3px rgba(255,255,255,.9); }
+    .m__logo svg { width: 100%; height: 100%; display: block; }
+    .m__name { font: 400 1.65rem/1 "Bowlby One", var(--f-title); text-transform: uppercase; letter-spacing: .01em; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+    .m__name span { color: #FFD37A; }
     .m__sub { font-size: .82rem; opacity: .9; }
     .m__info { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .m__info span { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 5px 11px; font-size: .78rem; font-weight: 600; }
@@ -75,7 +77,8 @@
     .wa-preview { background: #E7DDD3; border-radius: 16px; padding: 14px; }
     .wa-msg { background: #DCF8C6; border-radius: 12px 12px 2px 12px; padding: 10px 12px; font-size: .85rem; white-space: pre-wrap; margin-left: 30px; box-shadow: 0 1px 1px rgba(0,0,0,.1); }
     .wa-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 700; font-size: .9rem; }
-    .wa-head i { width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-style: normal; font: 400 1rem var(--f-title); }
+    .wa-head i { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; }
+    .wa-head i svg { width: 100%; height: 100%; display: block; }
     .note-demo { margin: 14px 0 0; font-size: .85rem; color: var(--ink-2); background: #FFF3E6; border-radius: 12px; padding: 12px; }
   </style>
 </head>
@@ -110,7 +113,7 @@
   <div class="phone"><div class="phone__screen"><div class="phone__scroll" id="scroll">
     <div class="m">
       <header class="m__hero">
-        <div class="m__brand"><span class="m__logo">B</span><div><div class="m__name">Brasa &amp; Pão</div><div class="m__sub">Hamburgueria artesanal · loja fictícia</div></div></div>
+        <div class="m__brand"><span class="m__logo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#2B1206"/><circle cx="50" cy="50" r="44" fill="none" stroke="#F4A340" stroke-width="1.6" stroke-dasharray="2 4"/><path d="M50 12c7 12 21 18 21 35 0 12-9 20-21 20s-21-8-21-20c0-8 4-13 8-17 1 7 5 11 9 11-4-10-2-20 4-29z" fill="#FF7A1A"/><path d="M50 33c4 7 10 10 10 18 0 6-4.5 10-10 10s-10-4-10-10c0-4 2.5-7 5-9 .8 4 3 6 5 6-2-4-2-10 0-15z" fill="#FFD37A"/><rect x="25" y="72" width="50" height="6.5" rx="3.25" fill="#FFF1DC"/><rect x="31" y="82" width="38" height="5.5" rx="2.75" fill="#FFF1DC" opacity=".55"/></svg></span><div><div class="m__name">Brasa <span>&amp;</span> Pão</div><div class="m__sub">Hamburgueria artesanal · loja fictícia</div></div></div>
         <div class="m__info"><span class="open">Aberto até 23h</span><span>Entrega 35–50 min</span><span>Pedido mín. R$ 25</span></div>
       </header>
       <div class="m__mode" role="group" aria-label="Tipo de pedido">
@@ -248,7 +251,7 @@ function showMessage() {
   const msg = `*Novo pedido · Brasa & Pão*\n\n${linhas}\n\nSubtotal: ${brl(t.sub)}\n${mode === "entrega" ? "Entrega: " + brl(t.fee) : "Retirada na loja"}\n*Total: ${brl(t.total)}*\n\nCliente: ${form.nome || "(sem nome)"}${mode === "entrega" ? "\nEndereço: " + (form.end || "(não informado)") : ""}\nPagamento: ${form.pag}${form.obs ? "\nObs.: " + form.obs : ""}`;
   const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
   box.innerHTML = `<div class="sheet__grab"></div><h2>Pedido enviado!</h2>
-    <div class="wa-preview"><div class="wa-head"><i>B</i>Brasa &amp; Pão</div><div class="wa-msg">${esc(msg).replace(/\*(.+?)\*/g, "<b>$1</b>")}</div></div>
+    <div class="wa-preview"><div class="wa-head"><i><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#2B1206"/><circle cx="50" cy="50" r="44" fill="none" stroke="#F4A340" stroke-width="1.6" stroke-dasharray="2 4"/><path d="M50 12c7 12 21 18 21 35 0 12-9 20-21 20s-21-8-21-20c0-8 4-13 8-17 1 7 5 11 9 11-4-10-2-20 4-29z" fill="#FF7A1A"/><path d="M50 33c4 7 10 10 10 18 0 6-4.5 10-10 10s-10-4-10-10c0-4 2.5-7 5-9 .8 4 3 6 5 6-2-4-2-10 0-15z" fill="#FFD37A"/><rect x="25" y="72" width="50" height="6.5" rx="3.25" fill="#FFF1DC"/><rect x="31" y="82" width="38" height="5.5" rx="2.75" fill="#FFF1DC" opacity=".55"/></svg></i>Brasa &amp; Pão</div><div class="wa-msg">${esc(msg).replace(/\*(.+?)\*/g, "<b>$1</b>")}</div></div>
     <p class="note-demo">Num cardápio de verdade, esta mensagem abre direto no WhatsApp da loja. Aqui é só demonstração: nada foi enviado.</p>
     <button class="send" id="novo" style="background:var(--ink)">Fazer outro pedido</button>`;
 }

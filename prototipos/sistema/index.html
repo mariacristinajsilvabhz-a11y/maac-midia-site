@@ -9,7 +9,7 @@
   <meta property="og:image" content="https://www.maacmidia.com.br/assets/img/proto-sistema.webp">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/prototipos/proto.css">
   <style>
     .intro { max-width: 1280px; margin: 0 auto; padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 40px) 26px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px 60px; align-items: end; }
@@ -24,7 +24,10 @@
     .app { display: grid; grid-template-columns: 220px 1fr; height: 720px; font-size: .92rem; }
     .side { background: #16161A; color: #c9c9d1; padding: 18px 12px; display: flex; flex-direction: column; gap: 4px; }
     .side__brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; padding: 4px 8px 18px; }
-    .side__brand i { width: 34px; height: 34px; border-radius: 10px; background: #E3060F; display: grid; place-items: center; font-style: normal; font: 400 1rem var(--f-title); }
+    .side__brand i { width: 38px; height: 38px; flex: none; }
+    .side__brand i svg { width: 100%; height: 100%; display: block; }
+    .pf { display: block; font: 400 1.02rem/1 "Archivo Black", var(--f-body); letter-spacing: -.01em; text-transform: uppercase; }
+    .pf b { font-weight: 400; color: #F25C3B; margin-left: 4px; }
     .side__brand small { display: block; font-weight: 500; color: #8a8a96; font-size: .72rem; }
     .side button { display: flex; align-items: center; gap: 10px; border: 0; background: none; color: inherit; text-align: left; padding: 10px 10px; border-radius: 10px; font-weight: 600; }
     .side button svg { width: 18px; height: 18px; flex: none; }
@@ -147,7 +150,7 @@
   <div class="appwrap">
   <div class="app">
     <nav class="side" aria-label="Menu do sistema">
-      <div class="side__brand"><i>PF</i><div>Ponto Firme<small>Confecção · fictícia</small></div></div>
+      <div class="side__brand"><i><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#F25C3B"/><rect x="26" y="20" width="14" height="60" rx="3" fill="#fff"/><path d="M40 24.5h12a18.5 18.5 0 0 1 0 37H40" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="7 5"/><path d="M60 68l18 14" stroke="#16161A" stroke-width="4" stroke-linecap="round"/><path d="M60 82l18-14" stroke="#16161A" stroke-width="4" stroke-linecap="round"/></svg></i><div><span class="pf">Ponto<b>Firme</b></span><small>Confecção · fictícia</small></div></div>
       <button class="is-on" data-v="painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>Painel</span></button>
       <button data-v="pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l2 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7z"/><path d="M4 7h16M9 11h6"/></svg><span>Pedidos</span><b class="cnt" id="cnt">0</b></button>
       <button data-v="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg><span>Clientes</span></button>
