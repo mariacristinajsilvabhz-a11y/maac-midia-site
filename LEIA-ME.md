@@ -7,7 +7,7 @@ Cada alteração enviada ao GitHub é publicada sozinha pelo Render.
 - `index.html`: página inicial.
 - `megui/index.html`: capítulo completo do case Megui.
 - `css/style.css`: visual do site (cores, fontes, layout).
-- `js/main.js`: fita que acompanha a rolagem, galerias, conversa de dúvidas e formulário que monta a mensagem do WhatsApp.
+- `js/main.js`: fita que acompanha a rolagem, esteira de produtos, galerias, conversa de dúvidas e formulário que monta a mensagem do WhatsApp.
 - `assets/img/`: logos, favicon e artes.
 - `render.yaml`: configuração do Render.
 
@@ -25,3 +25,7 @@ Em `js/main.js`, altere `const WHATSAPP = "5531993181939";`. No HTML, procure po
 1. Salve as artes em `assets/img/` com os nomes `nome-01.webp`, `nome-02.webp` e assim por diante.
 2. Em `js/main.js`, acrescente em `GALERIAS` a linha `nome: { titulo: "…", fotos: seq("nome", N) }`.
 3. Em `index.html`, copie um bloco `<button class="work" data-gallery="…">` e troque o nome, a imagem e o texto.
+
+## Trocar um card da esteira
+A esteira fica logo depois da abertura, em `index.html` (procure por `ESTEIRA DE PRODUTOS`).
+Cada card é um bloco `class="bcard"`. Para trocar a foto, salve uma imagem 800×600 em `assets/img/` e mude o `src`.

@@ -286,6 +286,112 @@ if (flow) {
   buildFlow();
 }
 
+/* =========================================================
+   ESTEIRA DE PRODUTOS
+   Anda sozinha, acelera quando a pessoa rola a página,
+   para com o mouse em cima e pode ser arrastada (dedo ou mouse).
+   ========================================================= */
+const beltView = $("#belt");
+const beltTrack = $("#belt-track");
+if (beltView && beltTrack && !reduceMotion) {
+  // duplica os cards para a esteira nunca acabar
+  [...beltTrack.children].forEach((n) => {
+    const c = n.cloneNode(true);
+    c.setAttribute("aria-hidden", "true");
+    c.tabIndex = -1;
+    beltTrack.append(c);
+  });
+  const floor = $(".belt__floor", beltView);
+  const BASE = 42;               // px por segundo
+  let x = 0, v = BASE, boost = 0, half = 0;
+  let hover = false, visible = false, raf = 0, last = 0;
+  let drag = null, moved = 0;
+
+  const measure = () => { half = beltTrack.scrollWidth / 2; };
+  measure();
+  addEventListener("resize", measure);
+  addEventListener("load", measure);
+
+  const render = () => {
+    if (half) { x %= half; if (x > 0) x -= half; }
+    beltTrack.style.transform = `translate3d(${x}px,0,0)`;
+    floor?.style.setProperty("--belt-x", `${x}px`);
+  };
+
+  const loop = (t) => {
+    const dt = Math.min(0.05, (t - last) / 1000 || 0);
+    last = t;
+    if (!drag) {
+      const target = hover ? 0 : BASE + boost;
+      v += (target - v) * Math.min(1, dt * 4);
+      x -= v * dt;
+    }
+    boost *= Math.pow(0.04, dt);  // o embalo da rolagem passa rápido
+    render();
+    raf = visible ? requestAnimationFrame(loop) : 0;
+  };
+  const start = () => { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(beltView);
+
+  // rolar a página dá um "empurrão" na esteira
+  let lastY = scrollY;
+  addEventListener("scroll", () => {
+    const dy = Math.abs(scrollY - lastY);
+    lastY = scrollY;
+    boost = Math.min(900, boost + dy * 4);
+  }, { passive: true });
+
+  if (matchMedia("(hover: hover)").matches) {
+    beltView.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+    beltView.addEventListener("pointerleave", () => { hover = false; });
+  }
+
+  // arrastar
+  beltView.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    drag = { x0: e.clientX, y0: e.clientY, x: x, lx: e.clientX, lt: performance.now(), vx: 0, axis: null, id: e.pointerId };
+    moved = 0;
+  });
+  beltView.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.axis && Math.hypot(dx, dy) > 6) {
+      drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (drag.axis === "x") { beltView.setPointerCapture(e.pointerId); beltView.classList.add("is-dragging"); }
+    }
+    if (drag.axis !== "x") return;
+    moved = Math.abs(dx);
+    x = drag.x + dx;
+    const now = performance.now();
+    drag.vx = (e.clientX - drag.lx) / Math.max(1, now - drag.lt) * 1000;
+    drag.lx = e.clientX; drag.lt = now;
+    render();
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    if (drag.axis === "x") v = Math.max(-1200, Math.min(1200, -drag.vx)); // solta com embalo
+    drag = null;
+    beltView.classList.remove("is-dragging");
+  };
+  beltView.addEventListener("pointerup", endDrag);
+  beltView.addEventListener("pointercancel", endDrag);
+  // se arrastou, não abre o card
+  beltView.addEventListener("click", (e) => {
+    if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; }
+  }, true);
+  // teclado: o card focado entra na tela
+  beltView.addEventListener("focusin", (e) => {
+    const card = e.target.closest(".bcard");
+    if (!card) return;
+    hover = true;
+    beltView.scrollLeft = 0;
+    x = -(card.offsetLeft - 60);
+    render();
+  });
+  beltView.addEventListener("focusout", () => { hover = false; });
+}
+
 /* ---------- Galerias ---------- */
 const img = (n) => `/assets/img/${n}.webp`;
 const seq = (p, n) => Array.from({ length: n }, (_, i) => img(`${p}-${String(i + 1).padStart(2, "0")}`));
