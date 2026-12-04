@@ -846,3 +846,28 @@ html { overflow-x: clip; }
   .hero__copy { min-width: 0; }
   .hero__actions .btn { min-width: 0; padding-inline: 12px; white-space: normal; text-align: center; line-height: 1.2; }
 }
+
+/* As soluções têm identidade de produto; a seção serve apenas de base. */
+.maac-show { color: var(--ink); background: #f5f3f1; }
+.maac-show__intro > p { color: #514746; }
+.maac-show__nav { border-color: #dfd8d5; }
+.maac-show__nav a, .maac-show__footer a { background: #fff; border-color: #ded6d3; color: #291d1d; border-radius: 7px; }
+.maac-show__nav a:hover, .maac-show__footer a:hover { border-color: #ad101a; background: #fff4f4; color: #940914; }
+.maac-show__nav a:focus-visible, .maac-show__footer a:focus-visible { outline-color: #c60916; }
+.maac-show__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.25vw, 28px); }
+.maac-offer { background: #fff; border: 1px solid #e4dcd9; border-radius: 14px; padding: 8px; box-shadow: 0 9px 24px #2414150b; }
+.maac-offer:target { outline-color: #c60916; }
+.maac-offer__media, .maac-offer:nth-child(n + 3) .maac-offer__media { height: auto; aspect-ratio: 16 / 9; border-radius: 9px; }
+.maac-offer__media img { position: absolute; inset: 0; }
+.maac-offer__media figcaption { border-radius: 4px; }
+.maac-offer__copy { padding: clamp(15px, 2.35vw, 24px); }
+.maac-offer__copy h3 { font: 780 clamp(1.3rem, 2.35vw, 1.85rem)/1.13 var(--f-body); letter-spacing: -.04em; margin: 8px 0; }
+.maac-offer__copy > p:last-of-type { font-size: .94rem; }
+.maac-offer details { border-top: 0; margin-top: 15px; }
+.maac-offer summary { border: 1px solid #d7cdca; border-radius: 7px; padding: 10px 13px; align-items: center; }
+.maac-offer summary:hover { border-color: #be0b16; background: #fff5f5; }
+.maac-offer__details { padding-top: 14px; }
+.maac-offer__cta { border-radius: 7px; }
+@media (max-width: 720px) {
+  .maac-show__grid { grid-template-columns: minmax(0, 1fr); }
+}
