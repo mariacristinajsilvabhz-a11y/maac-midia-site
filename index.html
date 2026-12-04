@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="/assets/img/favicon.png">
   <link rel="preload" as="font" href="/assets/fonts/anton.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/fonts.css">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=vitrine-editorial-1">
   <script>document.documentElement.classList.replace('no-js','js')</script>
 
   <script type="application/ld+json">
@@ -50,7 +50,7 @@
       <img src="/assets/img/logo-maac.png" alt="MAAC Mídia" width="900" height="248">
     </a>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#vitrine">Serviços e pacotes</a>
+      <a href="#solucoes">Serviços e pacotes</a>
       <a href="#portfolio">Portfólio</a>
       <a href="#prototipos">Protótipos</a>
       <a href="#como-funciona">Como funciona</a>
@@ -82,7 +82,7 @@
         <a class="btn btn--wa btn--lg" data-wa="Vim pelo site e quero conversar sobre a minha marca." href="https://wa.me/5531993181939" target="_blank" rel="noopener">
           <svg class="i"><use href="#i-wa"/></svg> Chamar no WhatsApp
         </a>
-        <a class="btn btn--line btn--lg" href="#portfolio">Ver portfólio <span aria-hidden="true">↓</span></a>
+        <a class="btn btn--line btn--lg" href="#solucoes">Encontre o que você precisa <span aria-hidden="true">↓</span></a>
       </div>
     </div>
 
@@ -99,116 +99,103 @@
   </div>
 </section>
 
-<!-- ============ 1b. ESTEIRA DE PRODUTOS ============ -->
-<section class="belt" id="esteira" aria-labelledby="belt-title">
-  <div class="wrap belt__head">
-    <div>
-      <p class="kicker kicker--light">Saindo do estúdio agora</p>
-      <h2 class="h2 h2--light" id="belt-title">Tudo isso sai <em>daqui.</em></h2>
+<!-- ============ 2. VITRINE EDITORIAL ============ -->
+<section class="maac-show" id="solucoes" aria-labelledby="maac-show-title">
+  <div class="wrap">
+    <header class="maac-show__intro">
+      <div>
+        <p class="kicker kicker--light">Serviços MAAC</p>
+        <h2 class="h2" id="maac-show-title">O que você precisa<br>tirar do papel?</h2>
+      </div>
+      <p>Veja como o trabalho fica na prática e escolha o que faz sentido pro seu projeto.</p>
+    </header>
+    <nav class="maac-show__nav" aria-label="Encontre soluções para o seu projeto">
+      <a href="#maac-escolas">Escolas e cursos</a>
+      <a href="#maac-criadores">Criadores</a>
+      <a href="#maac-empresas">Empresas</a>
+      <a class="maac-show__all" href="#vitrine" data-show-avulsos>Ver todos os serviços <span aria-hidden="true">↓</span></a>
+    </nav>
+    <div class="maac-show__grid">
+      <article class="maac-offer maac-offer--events" id="maac-eventos">
+        <figure class="maac-offer__media">
+          <img src="/assets/img/vitrine-backstage.webp" width="1100" height="650" alt="Câmera de vídeo nos bastidores de um palco iluminado" decoding="async">
+        </figure>
+        <div class="maac-offer__copy">
+          <p class="maac-offer__type">Eventos</p>
+          <h3>Cobertura de eventos</h3>
+          <p>Foto, vídeo e transmissão ao vivo para formaturas, encontros e eventos de empresas.</p>
+          <details>
+            <summary>Ver o que pode entrar na cobertura</summary>
+            <div class="maac-offer__details">
+              <ul><li>Galeria de fotos selecionadas e tratadas.</li><li>Vídeo-resumo e cortes verticais para redes.</li><li>Transmissão ao vivo, conforme a estrutura do local.</li></ul>
+              <p>Definimos as entregas, a equipe e o prazo a partir da data, da duração e do local.</p>
+              <a class="maac-offer__cta" data-wa="Quero cotar a cobertura de um evento. Data: [data]. Cidade: [cidade]. Preciso de: [foto, vídeo ou transmissão]." href="https://wa.me/5531993181939?text=Ol%C3%A1%2C%20MAAC%21%20Quero%20cotar%20a%20cobertura%20de%20um%20evento." target="_blank" rel="noopener">Consultar minha data <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="maac-offer maac-offer--school" id="maac-escolas">
+        <figure class="maac-offer__media">
+          <img src="/assets/img/belt-landing.webp" width="800" height="600" alt="Peça da MAAC para divulgação de matrículas e agendamento de visitas" loading="lazy" decoding="async">
+          <figcaption>Exemplo de campanha</figcaption>
+        </figure>
+        <div class="maac-offer__copy">
+          <p class="maac-offer__type">Escolas e cursos</p>
+          <h3>Campanha de matrículas</h3>
+          <p>Ajude as famílias a conhecer a escola e marcar uma visita.</p>
+          <details id="maac-matriculas">
+            <summary>Ver o que vem na campanha</summary>
+            <div class="maac-offer__details">
+              <ul><li>Página da campanha com chamada para inscrição ou contato.</li><li>Artes para feed e Stories com a identidade da escola.</li><li>Anúncios opcionais, com verba de mídia separada.</li></ul>
+              <a class="maac-offer__proof" href="https://todasasformas.com.br/" target="_blank" rel="noopener">Ver site educacional: Todas as Formas ↗</a>
+              <a class="maac-offer__cta" data-wa="Quero uma proposta para a campanha de matrículas da minha escola ou curso. Minha próxima turma abre em: [data]." href="https://wa.me/5531993181939?text=Ol%C3%A1%2C%20MAAC%21%20Quero%20uma%20proposta%20para%20matr%C3%ADculas." target="_blank" rel="noopener">Pedir orçamento de matrículas <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="maac-offer maac-offer--business" id="maac-empresas">
+        <figure class="maac-offer__media">
+          <img src="/assets/img/belt-loja.webp" width="800" height="600" alt="Captura real do catálogo da Megui Personalizados" loading="lazy" decoding="async">
+          <figcaption>Projeto real · Megui Personalizados</figcaption>
+        </figure>
+        <div class="maac-offer__copy">
+          <p class="maac-offer__type">Empresas</p>
+          <h3>Sites e catálogos</h3>
+          <p>Mostre o que você vende e facilite o pedido de orçamento.</p>
+          <details>
+            <summary>Ver formatos e projeto real</summary>
+            <div class="maac-offer__details">
+              <ul><li>Página de campanha, site institucional ou catálogo.</li><li>Layout para celular e caminho direto pro contato.</li><li>Domínio, hospedagem e manutenção definidos na proposta.</li></ul>
+              <a class="maac-offer__proof" href="/megui/">Ver o projeto da Megui →</a>
+              <a class="maac-offer__cta" data-wa="Quero um orçamento para um site ou catálogo. Meu negócio é: [segmento]." href="https://wa.me/5531993181939?text=Ol%C3%A1%2C%20MAAC%21%20Quero%20um%20or%C3%A7amento%20de%20site." target="_blank" rel="noopener">Pedir orçamento de site <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="maac-offer maac-offer--creators" id="maac-criadores">
+        <figure class="maac-offer__media maac-kit">
+          <div class="maac-kit__sheet" aria-hidden="true">
+            <div class="maac-kit__meta"><span>ESTÚDIO MAAC</span><span>01 / APRESENTAÇÃO</span></div>
+            <strong>MÍDIA<br>KIT<span>.</span></strong>
+            <div class="maac-kit__footer"><span>PORTFÓLIO</span><span>AUDIÊNCIA</span><span>CONTATO</span></div>
+          </div>
+          <figcaption>Modelo demonstrativo</figcaption>
+        </figure>
+        <div class="maac-offer__copy">
+          <p class="maac-offer__type">Criadores e influenciadores</p>
+          <h3>Mídia kit para criadores</h3>
+          <p>Apresente seu conteúdo, sua audiência e suas publis num só lugar.</p>
+          <details>
+            <summary>Ver o que entra no mídia kit</summary>
+            <div class="maac-offer__details">
+              <ul><li>Apresentação do perfil e dados fornecidos por você.</li><li>Portfólio, formatos de parceria e contato comercial.</li><li>PDF ou página personalizada, conforme a proposta.</li></ul>
+              <a class="maac-offer__cta" data-wa="Quero um orçamento de mídia kit. Meu perfil é: [@perfil]." href="https://wa.me/5531993181939?text=Ol%C3%A1%2C%20MAAC%21%20Quero%20um%20or%C3%A7amento%20de%20m%C3%ADdia%20kit." target="_blank" rel="noopener">Pedir orçamento de mídia kit <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+        </div>
+      </article>
     </div>
-    <p class="belt__lead">Site, sistema, logo, post, anúncio, vídeo. Explore as peças e abra os projetos para ver os detalhes.</p>
-  </div>
-
-  <div class="belt__viewport" id="belt">
-    <div class="belt__track" id="belt-track">
-
-      <a class="bcard" href="https://www.meguipersonalizados.com.br" target="_blank" rel="noopener">
-        <span class="bcard__media bcard__media--browser"><img src="/assets/img/belt-sites.webp" alt="Print do site da Megui Personalizados" width="800" height="600" loading="lazy"></span>
-        <span class="bcard__tag">Sites</span>
-        <span class="bcard__body"><b>Site que vende por você</b>Institucional, com orçamento direto no WhatsApp.</span>
-        <span class="bcard__foot"><i>Print real · Megui</i><span>Ver no ar ↗</span></span>
-      </a>
-
-      <a class="bcard" href="https://www.meguipersonalizados.com.br" target="_blank" rel="noopener">
-        <span class="bcard__media bcard__media--browser"><img src="/assets/img/belt-loja.webp" alt="Print do catálogo de produtos no site da Megui" width="800" height="600" loading="lazy"></span>
-        <span class="bcard__tag">Catálogo</span>
-        <span class="bcard__body"><b>Vitrine de produtos</b>Categorias, busca e cada produto com seu pedido.</span>
-        <span class="bcard__foot"><i>Print real · Megui</i><span>Ver no ar ↗</span></span>
-      </a>
-
-      <a class="bcard" data-wa="Quero um sistema para organizar minha empresa." href="https://wa.me/5531993181939" target="_blank" rel="noopener">
-        <span class="bcard__media bcard__media--app" aria-hidden="true">
-          <span class="app">
-            <span class="app__bar"><i></i><i></i><i></i><em>painel.suaempresa.com.br</em></span>
-            <span class="app__body">
-              <span class="app__side"><b></b><s class="on"></s><s></s><s></s><s></s></span>
-              <span class="app__main">
-                <span class="app__kpis">
-                  <span><small>Pedidos hoje</small><strong class="app__count" data-to="27">27</strong></span>
-                  <span><small>A receber</small><strong>R$ 4.380</strong></span>
-                  <span><small>Entregues</small><strong>92%</strong></span>
-                </span>
-                <span class="app__chart"><i style="--h:38%"></i><i style="--h:56%"></i><i style="--h:44%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:84%"></i><i style="--h:96%"></i></span>
-                <span class="app__rows">
-                  <span><em>Camila R.</em><u class="new">Novo</u></span>
-                  <span><em>Padaria Sol</em><u class="prod">Em produção</u></span>
-                  <span><em>Time Leões</em><u class="ok">Entregue</u></span>
-                </span>
-              </span>
-            </span>
-          </span>
-        </span>
-        <span class="bcard__tag">Sistemas</span>
-        <span class="bcard__body"><b>Sai do caderno</b>Pedidos, agenda e clientes num painel só, do seu jeito.</span>
-        <span class="bcard__foot"><i>Sob medida</i><span>Conversar →</span></span>
-      </a>
-
-      <button class="bcard" data-gallery="tdf" data-index="5">
-        <span class="bcard__media"><img src="/assets/img/belt-design.webp" alt="Logo do Todas as Formas criado pela MAAC" width="800" height="600" loading="lazy"></span>
-        <span class="bcard__tag">Identidade visual</span>
-        <span class="bcard__body"><b>A sua marca, inteira</b>Logo, cores, fontes e papelaria falando a mesma língua.</span>
-        <span class="bcard__foot"><i>Marca real · Todas as Formas</i><span>Ver mais +</span></span>
-      </button>
-
-      <button class="bcard" data-gallery="mgig">
-        <span class="bcard__media"><img src="/assets/img/belt-social.webp" alt="Três posts do Instagram da Megui criados pela MAAC" width="800" height="600" loading="lazy"></span>
-        <span class="bcard__tag">Social media</span>
-        <span class="bcard__body"><b>Um feed que se reconhece de longe</b>Posts e stories com linha visual e calendário.</span>
-        <span class="bcard__foot"><i>Posts reais · Megui</i><span>Ver mais +</span></span>
-      </button>
-
-      <button class="bcard" data-gallery="marketing">
-        <span class="bcard__media"><img src="/assets/img/belt-trafego.webp" alt="Painel de resultados de anúncios no Meta Ads e Google Ads" width="800" height="600" loading="lazy"></span>
-        <span class="bcard__tag">Tráfego pago</span>
-        <span class="bcard__body"><b>Anúncio para quem procura</b>Instagram e Google, com relatório que dá para entender.</span>
-        <span class="bcard__foot"><i>Meta · Google</i><span>Ver mais +</span></span>
-      </button>
-
-      <button class="bcard" data-gallery="video">
-        <span class="bcard__media"><img src="/assets/img/belt-video.webp" alt="Edição de vídeo de café com linha do tempo" width="800" height="600" loading="lazy"></span>
-        <span class="bcard__tag">Vídeos</span>
-        <span class="bcard__body"><b>Reels que seguram o dedo</b>Corte, ritmo, legenda e trilha.</span>
-        <span class="bcard__foot"><i>Edição MAAC</i><span>Ver mais +</span></span>
-      </button>
-
-      <button class="bcard" data-gallery="video" data-index="1">
-        <span class="bcard__media"><img src="/assets/img/belt-produto.webp" alt="Garrafa antes e depois do tratamento de foto" width="800" height="600" loading="lazy"></span>
-        <span class="bcard__tag">Foto de produto</span>
-        <span class="bcard__body"><b>Antes e depois</b>Ajustes de luz e fundo preservam os detalhes do produto.</span>
-        <span class="bcard__foot"><i>Tratamento real</i><span>Ver mais +</span></span>
-      </button>
-
-      <button class="bcard" data-gallery="vidareal">
-        <span class="bcard__media"><img src="/assets/img/belt-campanha.webp" alt="Arte da campanha É vida real ou estratégia" width="800" height="600" loading="lazy"></span>
-        <span class="bcard__tag">Campanhas</span>
-        <span class="bcard__body"><b>Ideia que dá assunto</b>Carrosséis e campanhas que pegam o que está em alta.</span>
-        <span class="bcard__foot"><i>Carrossel · 7 páginas</i><span>Ver mais +</span></span>
-      </button>
-
-      <button class="bcard" data-gallery="sistemas">
-        <span class="bcard__media"><img src="/assets/img/belt-landing.webp" alt="Campanha de matrículas com página de agendamento" width="800" height="600" loading="lazy"></span>
-        <span class="bcard__tag">Landing page</span>
-        <span class="bcard__body"><b>Uma oferta, uma página</b>Agendamento pelo WhatsApp e arte para feed e stories.</span>
-        <span class="bcard__foot"><i>Pacote matrículas</i><span>Ver mais +</span></span>
-      </button>
-
-    </div>
-    <div class="belt__floor" aria-hidden="true"></div>
-  </div>
-
-  <div class="wrap belt__foot">
-    <span class="belt__hint" aria-hidden="true">← arraste · passe o mouse para parar</span>
-    <a class="btn btn--wa" data-wa="Vi a esteira de serviços e quero conversar." href="https://wa.me/5531993181939" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg> Pedir o meu</a>
+    <p class="maac-show__footer"><a href="#vitrine">Ver serviços avulsos e opções de contratação <span aria-hidden="true">↓</span></a></p>
   </div>
 </section>
 
@@ -307,10 +294,10 @@
   <div class="wrap">
     <header class="head head--row">
       <div>
-        <p class="kicker">Serviços e pacotes</p>
+        <p class="kicker">Opções de contratação</p>
         <h2 class="h2">Pegue só o que precisa<br><em>ou leve o pacote.</em></h2>
       </div>
-      <p class="head__intro">Cada serviço pode ser contratado sozinho. Se fizer sentido juntar, os pacotes saem mais em conta e tudo conversa entre si.</p>
+      <p class="head__intro">Escolha um serviço avulso, uma gestão mensal ou um projeto sob medida. A proposta confirma entregas, prazos e valores.</p>
     </header>
 
     <div class="vit__tabs" role="tablist" aria-label="Tipo de contratação">
@@ -844,7 +831,7 @@
   <div class="lightbox__thumbs" id="lb-thumbs"></div>
 </dialog>
 
-<script src="/js/main.js" defer></script>
+<script src="/js/main.js?v=vitrine-editorial-1" defer></script>
 <script src="/js/briefing.js" defer></script>
 </body>
 </html>

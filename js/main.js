@@ -426,6 +426,9 @@ if (vitTabs.length) {
   });
   vitTabs.forEach((t) => t.addEventListener("click", () => show(t)));
   show(vitTabs[0]);
+  $$("[data-show-avulsos]").forEach((link) => {
+    link.addEventListener("click", () => show($("#tab-av")));
+  });
   const vChips = $$(".vit__filters .chip-f"), vCards = $$(".vit__card");
   vChips.forEach((c) => c.addEventListener("click", () => {
     const f = c.dataset.vf;
