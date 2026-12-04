@@ -871,3 +871,34 @@ html { overflow-x: clip; }
 @media (max-width: 720px) {
   .maac-show__grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Catálogo compacto: cabe mais na tela sem estreitar as áreas de toque. */
+.maac-show { padding: clamp(32px, 4.2vw, 58px) 0; }
+.maac-show__intro { gap: 18px; }
+.maac-show__intro .kicker { margin-bottom: 9px; }
+.maac-show__intro .h2 { font-size: clamp(2rem, 4.2vw, 3.55rem); }
+.maac-show__intro > p { font-size: .96rem; }
+.maac-show__nav { margin: 15px 0 4px; padding: 12px 0 14px; gap: 7px; }
+.maac-show__nav a, .maac-show__footer a { padding-block: 6px; }
+.maac-show__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.maac-offer { padding: 6px; border-radius: 11px; }
+.maac-offer__media, .maac-offer:nth-child(n + 3) .maac-offer__media { height: clamp(112px, 12.5vw, 162px); aspect-ratio: auto; border-radius: 6px; }
+.maac-offer__copy { padding: 13px 11px 11px; }
+.maac-offer__copy h3 { font-size: clamp(1.02rem, 1.45vw, 1.32rem); margin: 5px 0 7px; }
+.maac-offer__type { font-size: .65rem; }
+.maac-offer__copy > p:last-of-type { min-height: 2.9em; font-size: .86rem; }
+.maac-offer details { margin-top: 10px; }
+.maac-offer summary { gap: 8px; font-size: .81rem; padding: 8px 9px; }
+.maac-kit__sheet { width: min(63%, 196px); padding: 6px 8px; box-shadow: 8px 8px 0 #ac101d; }
+.maac-kit__sheet strong { font-size: clamp(1.5rem, 2.6vw, 2.45rem); }
+.maac-kit__meta, .maac-kit__footer { padding-block: 2px; }
+.maac-show__footer { margin-top: 14px; }
+@media (max-width: 1030px) {
+  .maac-show__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .maac-offer__media, .maac-offer:nth-child(n + 3) .maac-offer__media { height: clamp(124px, 20vw, 163px); }
+}
+@media (max-width: 520px) {
+  .maac-show__intro, .maac-show__grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .maac-offer__media, .maac-offer:nth-child(n + 3) .maac-offer__media { height: clamp(118px, 34vw, 148px); }
+  .maac-offer__copy > p:last-of-type { min-height: 0; }
+}
