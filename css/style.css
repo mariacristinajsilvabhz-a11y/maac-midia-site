@@ -841,3 +841,8 @@ html { overflow-x: clip; }
   .maac-offer__media, .maac-offer:nth-child(n + 3) .maac-offer__media { height: clamp(183px, 57vw, 280px); }
   .maac-offer__copy > p:last-of-type { min-height: 0; }
 }
+@media (max-width: 480px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__copy { min-width: 0; }
+  .hero__actions .btn { min-width: 0; padding-inline: 12px; white-space: normal; text-align: center; line-height: 1.2; }
+}
